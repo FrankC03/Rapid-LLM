@@ -267,6 +267,18 @@ def _run_llm_inference(exp_hw_config, exp_model_config, exp_dir, mode):
         ),
         category="results",
     )
+    stats = inference_timing.get("decode_stats") or {}
+    if stats:
+        log_message(
+            "Decode mode: {}, model calls: {}, position-passes: {}, decode FLOPs: {:.3e}, peak memory: {:.2f} GiB".format(
+                stats.get("mode"),
+                stats.get("model_calls"),
+                stats.get("position_passes"),
+                stats.get("decode_flops", 0.0),
+                inference_timing.get("memory_peak_gb") or 0.0,
+            ),
+            category="results",
+        )
     replica_count = max(1, getattr(tc_inf, "replica_count", 1))
     batch_size = getattr(tc_inf, "batch_size", 1)
     if replica_count > 1:
@@ -317,6 +329,14 @@ def _run_llm_inference(exp_hw_config, exp_model_config, exp_dir, mode):
         if replica_count > 1:
             handle.write(f"Inference Replicas: {replica_count}\n")
         handle.write(f"Time to First Token: {inference_timing['time_to_first_token']:.3f}s\n")
+        stats = inference_timing.get("decode_stats") or {}
+        if stats:
+            handle.write(f"Decode mode: {stats.get('mode')}\n")
+            handle.write(f"Decode model calls: {stats.get('model_calls')}\n")
+            handle.write(f"Decode position-passes: {stats.get('position_passes')}\n")
+            handle.write(f"Decode FLOPs: {stats.get('decode_flops', 0.0):.4e}\n")
+        if inference_timing.get("memory_peak_gb") is not None:
+            handle.write(f"Peak memory (per gpu): {inference_timing['memory_peak_gb']:.2f} GiB\n")
         if decode_rates:
             start_gen_rate = decode_rates.get("start", 0.0)
             mid_gen_rate = decode_rates.get("midpoint", 0.0)

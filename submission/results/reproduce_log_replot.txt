@@ -1,0 +1,20 @@
+[E2] one-call cost vs q
+   10/54 jobs done (4s)
+   20/54 jobs done (6s)
+   30/54 jobs done (11s)
+   40/54 jobs done (11s)
+   50/54 jobs done (12s)
+   54/54 jobs done (17s)
+   wrote submission/results/e2_call_cost_vs_q.csv
+   wrote submission/plots/e2_call_cost_vs_rows.png
+[E4] batch sweep (A100 + H100), S=512, O=256
+   10/63 jobs done (15s)
+   20/63 jobs done (32s)
+   30/63 jobs done (76s)
+   40/63 jobs done (171s)
+   50/63 jobs done (288s)
+   60/63 jobs done (296s)
+   63/63 jobs done (372s)
+   wrote submission/results/e4_batch_sweep.csv
+   wrote submission/plots/e4_batch_crossover.png
+done in 390s; tables in submission/results/summary.md

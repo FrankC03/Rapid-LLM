@@ -1,0 +1,59 @@
+[E0] correctness checks
+   7/7 jobs done (36s)
+   wrote submission/results/e0_checks.csv
+[E1] required evaluation: B=1/16/64, S=512, O=128/256, b=8, R=4
+   10/12 jobs done (47s)
+   12/12 jobs done (55s)
+   wrote submission/results/e1_required_eval.csv
+   wrote submission/plots/e1_required_eval.png
+[E2] one-call cost vs q
+   10/54 jobs done (4s)
+   20/54 jobs done (7s)
+   30/54 jobs done (11s)
+   40/54 jobs done (11s)
+   50/54 jobs done (12s)
+   54/54 jobs done (17s)
+   wrote submission/results/e2_call_cost_vs_q.csv
+   wrote submission/plots/e2_call_cost_vs_rows.png
+[E3] (b, R) sweep, B=1/16/64, S=512, O=256
+   10/30 jobs done (13s)
+   20/30 jobs done (49s)
+   30/30 jobs done (117s)
+   wrote submission/results/e3_bR_sweep.csv
+   wrote submission/plots/e3_bR_heatmap.png
+[E4] batch sweep (A100 + H100), S=512, O=256
+   10/63 jobs done (15s)
+   20/63 jobs done (32s)
+   30/63 jobs done (77s)
+   40/63 jobs done (171s)
+   50/63 jobs done (285s)
+   60/63 jobs done (296s)
+   63/63 jobs done (375s)
+   wrote submission/results/e4_batch_sweep.csv
+   wrote submission/plots/e4_batch_crossover.png
+[E5] prompt length S=2K/8K/32K/128K, O=128 (decode phase only)
+   10/56 jobs done (6s)
+   20/56 jobs done (8s)
+   30/56 jobs done (10s)
+   40/56 jobs done (13s)
+   50/56 jobs done (14s)
+   56/56 jobs done (17s)
+   wrote submission/results/e5_prompt_length.csv
+   wrote submission/plots/e5_prompt_length.png
+[E6] schedule ablations, S=512, O=256, b=8, R=4
+   10/15 jobs done (50s)
+   15/15 jobs done (112s)
+   wrote submission/results/e6_ablation.csv
+[E7] validation vs Fast-dLLM (+Cache speedup, LLaDA-8B, A100, B=1)
+   10/78 jobs done (5s)
+   20/78 jobs done (10s)
+   30/78 jobs done (13s)
+   40/78 jobs done (16s)
+   50/78 jobs done (19s)
+   60/78 jobs done (23s)
+   70/78 jobs done (29s)
+   78/78 jobs done (29s)
+   wrote submission/results/e7_validation_calls.csv
+   wrote submission/results/e7_validation_summary.csv
+   wrote submission/plots/e7_validation.png
+done in 763s; tables in submission/results/summary.md
